@@ -1,18 +1,17 @@
 import os
+from pathlib import Path
 
 ENTRY = (
-    "v2.4.0: Fixed shower arguments. "
-    "User still beats a coworker from 2019, 14-0, out loud. "
-    "Victory speech runs until the towel goes cold."
+    "v2.4.1: Shower arguments patched. 2019 coworker still loses 14-0 "
+    "nightly, out loud; towel timeout added. Known issue: user remains "
+    "undefeated and unbearable."
 )
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
